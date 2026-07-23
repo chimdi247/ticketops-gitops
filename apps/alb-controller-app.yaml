@@ -20,7 +20,7 @@ spec:
           annotations:
             eks.amazonaws.com/role-arn: arn:aws:iam::319602347522:role/ticketops-dev-alb-controller
         region: eu-west-2
-        vpcId: vpc-04c1eac91f6c5ad89
+        vpcId: vpc-07b24add091cac1be
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system
