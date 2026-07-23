@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: velero
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: default
+  source:
+    repoURL: https://vmware-tanzu.github.io/helm-charts
+    chart: velero
+    targetRevision: 7.2.1
+    helm:
+      values: |
+        credentials:
+          useSecret: false
+        serviceAccount:
+          server:
+            create: true
+            annotations:
+              eks.amazonaws.com/role-arn: arn:aws:iam::319602347522:role/ticketops-dev-velero-role
+        configuration:
+          backupStorageLocation:
+            - name: default
+              provider: aws
+              bucket: ticketops-dev-velero-backups
+              config:
+                region: eu-west-2
+          volumeSnapshotLocation:
+            - name: default
+              provider: aws
+              config:
+                region: eu-west-2
+        initContainers:
+          - name: velero-plugin-aws
+            image: velero/velero-plugin-for-aws:v1.10.0
+            volumeMounts:
+              - mountPath: /target
+                name: plugins
+        upgradeCRDs: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: velero
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
