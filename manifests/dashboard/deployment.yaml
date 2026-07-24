@@ -22,7 +22,7 @@ spec:
       serviceAccountName: dashboard-sa
       containers:
         - name: dashboard
-          image: 319602347522.dkr.ecr.eu-west-2.amazonaws.com/ticketops-dev-dashboard:v1.25.2
+          image: 319602347522.dkr.ecr.eu-west-2.amazonaws.com/ticketops-dev-dashboard:c2bf979d
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
