@@ -22,7 +22,7 @@ spec:
       serviceAccountName: bookings-worker-sa
       containers:
         - name: bookings-worker
-          image: 319602347522.dkr.ecr.eu-west-2.amazonaws.com/ticketops-dev-bookings-worker:v1.25.2
+          image: 319602347522.dkr.ecr.eu-west-2.amazonaws.com/ticketops-dev-bookings-worker:c2bf979d
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000

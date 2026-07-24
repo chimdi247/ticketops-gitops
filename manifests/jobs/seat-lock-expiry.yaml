@@ -21,7 +21,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: seat-lock-expiry
-              image: 319602347522.dkr.ecr.eu-west-2.amazonaws.com/ticketops-dev-events-api:v1.25.2
+              image: 319602347522.dkr.ecr.eu-west-2.amazonaws.com/ticketops-dev-events-api:c2bf979d
               securityContext:
                 runAsNonRoot: true
                 runAsUser: 1000
